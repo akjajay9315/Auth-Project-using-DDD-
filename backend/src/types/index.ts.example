@@ -1,0 +1,32 @@
+// src/types/index.ts
+// Copy this file to src/types/index.ts and uncomment/use as needed
+
+import { User } from '../modules/auth/domain/entities/User';
+
+// Re-export User for convenience
+export { User };
+
+// AuthService interface - defines the contract for authentication services
+export interface AuthService {
+  hash(password: string): Promise<string>;
+  compare(password: string, hash: string): Promise<boolean>;
+  sign(user: User): Promise<string>;
+  verify(token: string): JwtPayload;
+}
+
+// UserRepository interface - defines the contract for user data access
+export interface UserRepository {
+  save(user: User): Promise<User>;
+  findByEmail(email: string): Promise<User | null>;
+  findAll(options: { search?: string; sort?: string; order?: string }): Promise<User[]>;
+}
+
+// JWT Payload interface - structure of decoded JWT tokens
+export interface JwtPayload {
+  id: number;
+  email: string;
+  role: string;
+  iat?: number;
+  exp?: number;
+}
+
